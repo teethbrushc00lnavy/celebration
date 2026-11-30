@@ -68,6 +68,14 @@
   details[open] summary::after{content:'–'}
   details p{margin:.5em 0 0}
 
+  /* nearby stays (standard guests) */
+  .stays{margin:14px 0 0}
+  .stays h3{font-size:19px;margin:1.1em 0 .3em}
+  .stays ul{list-style:none;margin:0;padding:0}
+  .stays li{padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .stays li a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .stays li span{color:var(--soft)}
+
   /* things still to confirm: delete the .tbc class (or this rule) once final */
   .tbc{background:#fff1a8;border-radius:3px;padding:0 .22em}
 
@@ -139,7 +147,7 @@
   <p class="aside">Yes, we're already married. This is just the party, and you're invited.</p>
   <p class="dress">Dress code: white <span class="sans" style="font-style:normal">·</span> the rainbow is already taken, so don't even try</p>
   <a class="cta" href="#rsvp">Tell us you're coming</a>
-  <p class="deadline">Reply by <span class="tbc">[RSVP date]</span>, or we'll assume you're ghosting us.</p>
+  <p class="deadline">Reply by <strong>28 January 2027</strong>, or we'll assume you're ghosting us.</p>
 </header>
 
 <nav aria-label="Sections">
@@ -156,21 +164,24 @@
 
   <section id="schedule">
     <h2>The plan (such as it is)</h2>
-    <p class="note">Times to follow. Keep the whole weekend free and we'll tell you where to stand.</p>
+    <p class="note">Keep the whole weekend free and we'll tell you where to stand.</p>
     <div class="day">
       <div class="when">Friday<small>24 September</small></div>
-      <div><p class="what"><span class="tbc">Arrivals &amp; welcome drinks</span></p>
-           <p class="note">Land, unpack, get a drink in your hand. Shoes optional, opinions welcome.</p></div>
+      <div><p class="what">Arrivals</p>
+           <p class="note">Land, unpack, and roam. Nothing planned, nobody's keeping score. Shoes optional.</p></div>
     </div>
     <div class="day main">
       <div class="when">Saturday<small>25 September</small></div>
-      <div><p class="what">Celebration dinner</p>
-           <p class="note">The main event. Wear white, eat well, dance badly. <span class="tbc">Time and place to follow.</span></p></div>
+      <div><p class="what">The main event</p>
+           <p class="note"><strong>16:00</strong> &nbsp;Ceremony<br>
+              <strong>18:30</strong> &nbsp;Dinner<br>
+              <strong>22:00</strong> &nbsp;Afterparty (late, you've been warned)</p>
+           <p class="note">Wear white, eat well, dance badly.</p></div>
     </div>
     <div class="day">
       <div class="when">Sunday<small>26 September</small></div>
-      <div><p class="what"><span class="tbc">Farewell brunch</span></p>
-           <p class="note">Slow morning, strong coffee, check-out at noon. Nobody will judge the sunglasses.</p></div>
+      <div><p class="what">Farewell</p>
+           <p class="note">Bye bye! Slow morning, strong coffee, check-out at noon. Nobody will judge the sunglasses.</p></div>
     </div>
   </section>
 
@@ -197,20 +208,49 @@
 
   <section id="stay">
     <h2>Where to stay</h2>
-    <div class="covered-only">
-      <div class="panel">
-        <h3>Your room is on us</h3>
-        <p>We're taking care of your accommodation at Anantara Lawana. Flights are on you. We do have limits.</p>
+    <div class="panel">
+      <h3>Flying in from Europe? Your room is on us.</h3>
+      <p>We're taking care of your accommodation at Anantara Lawana. Flights are on you.</p>
+      <div class="covered-only">
         <p>Tell us your arrival and departure dates in the RSVP below and we'll book your room. Please don't book the
            resort yourself, or we'll end up with two rooms and a very confused front desk. Check-in is from 15:00 and check-out is by 12:00.</p>
         <p class="note">Want to arrive early or stay longer? Just tell us in the form and we'll see what we can do.
            <span class="tbc">Extra nights at your own cost?</span></p>
       </div>
     </div>
+    <div class="panel">
+      <h3>Coming from Asia?</h3>
+      <p>Sorry, our broke selves can't cover your accommodation. But you can get a group rate at the resort by saying you're
+         part of our celebration. <span class="tbc">We'll share exactly how to book once the rate is confirmed.</span></p>
+    </div>
     <div class="standard-only">
-      <p>The party is at the resort, so staying there means no taxi home in the rain.
-         <span class="tbc">Group rate and booking details to follow.</span> Prefer to stay nearby? Chaweng Beach has plenty
-         of options within a short drive.</p>
+      <p>The party is at the resort, so staying there means no taxi home in the rain. Prefer to stay nearby? Chaweng Beach has
+         plenty of options within a short drive.</p>
+      <details class="stays"><summary>Prefer somewhere else? A few options nearby</summary>
+        <p>Rooms at the resort are lovely, but not mandatory. Here are some places in and around Chaweng, roughly by price.
+           We haven't stayed at all of them, so check reviews and current rates before you book.</p>
+        <h3>Same quiet end of the beach</h3>
+        <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Nora+Buri+Resort+%26+Spa+Koh+Samui" target="_blank" rel="noopener">Nora Buri Resort & Spa</a> <span>· north Chaweng Beach</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan+Haad+Ngam+Boutique+Resort+%26+Spa+Koh+Samui" target="_blank" rel="noopener">Baan Haad Ngam Boutique Resort & Spa</a> <span>· upscale, far northern end of Chaweng</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hyatt+Regency+Koh+Samui+Koh+Samui" target="_blank" rel="noopener">Hyatt Regency Koh Samui</a> <span>· 5-star, just up the road</span></li>
+        </ul>
+        <h3>Mid-range</h3>
+        <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Papillon+Resort+Koh+Samui" target="_blank" rel="noopener">Papillon Resort</a> <span>· small and mid-range, northern end of Chaweng</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Amari+Koh+Samui+Koh+Samui" target="_blank" rel="noopener">Amari Koh Samui</a> <span>· right on Chaweng Beach, good value for what you get</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Impiana+Beachfront+Resort+Chaweng+Noi+Koh+Samui" target="_blank" rel="noopener">Impiana Beachfront Resort Chaweng Noi</a> <span>· 4-star, quieter Chaweng Noi beach</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Chaweng+Garden+Beach+Resort+Koh+Samui" target="_blank" rel="noopener">Chaweng Garden Beach Resort</a> <span>· 3.5-star, breakfast buffet included, next to Central Samui</span></li>
+        </ul>
+        <h3>Budget-friendly</h3>
+        <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Chaweng+Budget+Hotel+Koh+Samui" target="_blank" rel="noopener">Chaweng Budget Hotel</a> <span>· small, a short walk from the beach</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bhundhari+Chaweng+Beach+Resort+Koh+Samui" target="_blank" rel="noopener">Bhundhari Chaweng Beach Resort</a> <span>· 3-star, a few minutes from the airport</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lub+d+Koh+Samui+Chaweng+Beach+Koh+Samui" target="_blank" rel="noopener">Lub d Koh Samui Chaweng Beach</a> <span>· hostel-style and sociable</span></li>
+        </ul>
+        <p class="note">Prices for late September 2027 may not be out yet, so they're not listed here. Allow time to get to the resort:
+           Chaweng is a short taxi ride away, and we'll share group transfer details closer to the date.</p>
+      </details>
     </div>
   </section>
 
@@ -238,7 +278,7 @@
   <section id="rsvp">
     <h2>RSVP</h2>
     <p>One form per household is fine. Add everyone as their own guest, including the people who aren't coming, so we can sulk accurately.
-       Reply by <span class="tbc">[RSVP date]</span>.</p>
+       Reply by <strong>28 January 2027</strong>.</p>
 
     <noscript><p class="errors show">This form needs JavaScript. Please message us instead: <a href="https://wa.me/6593297999" target="_blank" rel="noopener">WhatsApp +65 9329 7999</a>.</p></noscript>
 
