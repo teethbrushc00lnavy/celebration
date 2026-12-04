@@ -126,6 +126,7 @@
   .errors ul{margin:.3em 0 0;padding-left:1.1em}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .hidden{display:none !important}
+  .extra-note{border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0;font-size:15px;color:var(--ink)}
   .thanks{text-align:center;padding:26px 8px}
   .thanks h3{font-size:24px;margin:.2em 0}
   .demo{display:inline-block;margin-top:10px;font-family:'Fira Sans',system-ui,sans-serif;font-size:12px;
@@ -212,18 +213,17 @@
     <h2>Where to stay</h2>
     <div class="panel">
       <h3>Flying in from Europe? Your room is on us.</h3>
-      <p>We're taking care of your accommodation at Anantara Lawana. Flights are on you.</p>
+      <p>We're covering your room at Anantara Lawana for two nights: Friday 24 and Saturday 25 September, checking out on Sunday 26th. Flights are on you.</p>
       <div class="covered-only">
         <p>Tell us your arrival and departure dates in the RSVP below and we'll book your room. Please don't book the
            resort yourself, or we'll end up with two rooms and a very confused front desk. Check-in is from 15:00 and check-out is by 12:00.</p>
-        <p class="note">Want to arrive early or stay longer? Just tell us in the form and we'll see what we can do.
-           <span class="tbc">Extra nights are subject to availability and at your own cost.</span></p>
+        <p class="note">Want to arrive earlier or stay longer? Tell us in the form. Extra nights are at your own cost and subject to availability.</p>
       </div>
     </div>
     <div class="panel">
       <h3>Coming from Asia?</h3>
       <p>Sorry, our broke selves can't cover your accommodation. But you can get a group rate at the resort by saying you're
-         part of our celebration. <span class="tbc">We'll share exactly how to book once the rate is confirmed.</span></p>
+         part of our celebration. Pop your dates into the RSVP so we can plan, but hold off booking. We'll send the group rate and how to book once everyone has replied.</p>
     </div>
     <div class="standard-only">
       <p>The party is at the resort, so staying there means no taxi home in the rain. Prefer to stay nearby? Chaweng Beach has
@@ -279,7 +279,7 @@
 
   <section id="rsvp">
     <h2>RSVP</h2>
-    <p>One form per household is fine. Add everyone as their own guest, including the people who aren't coming, so we can sulk accurately.
+    <p>One form per household is fine. Add each person as their own guest and tell us who's in and who's out.
        Reply by <strong>28 January 2027</strong>.</p>
 
     <noscript><p class="errors show">This form needs JavaScript. Please message us instead: <a href="https://wa.me/6593297999" target="_blank" rel="noopener">WhatsApp +65 9329 7999</a>.</p></noscript>
@@ -300,13 +300,15 @@
       <div id="people"></div>
       <button type="button" class="add" id="add-person">+ Add another person</button>
 
-      <div class="covered-only">
-        <h3>Your travel &amp; room</h3>
-        <p class="note">So we can book your stay. Dates can be different for individual guests below.</p>
+      <div>
+        <h3><span class="covered-only">Your travel &amp; room</span><span class="standard-only">Your stay (optional)</span></h3>
+        <p class="note covered-only">So we can book your stay. We cover the nights of 24 and 25 September, and any extra nights are at your own cost. Dates can be different for individual guests below.</p>
+        <p class="note standard-only">Staying at the resort? Tell us your dates so we can plan the room numbers, but don't book yet. We'll send booking details after 28 January. Not staying there? Skip this part.</p>
         <div class="row2">
           <div><label for="arrival">Arrival date</label><input type="date" id="arrival" name="arrival" min="2027-09-10" max="2027-10-10"></div>
           <div><label for="departure">Departure date</label><input type="date" id="departure" name="departure" min="2027-09-10" max="2027-10-15"></div>
         </div>
+        <p class="extra-note covered-only hidden" id="extra-note" role="status"></p>
         <label for="flight">Flight or arrival details <span class="hint">(optional)</span></label>
         <input type="text" id="flight" name="flight" placeholder="e.g. Arriving Bangkok 23 Sep, then Samui">
         <label for="rooms">Room preferences <span class="hint">(who shares, bed type, accessibility)</span></label>
@@ -347,12 +349,13 @@
       <div class="lab">Dietary needs <span class="hint">(required. Tick "None" if you eat anything. Tell us now, not at the dinner)</span></div>
       <div class="checks p-diet"></div>
       <label>Other dietary needs or allergies <input type="text" class="p-diet-other" autocomplete="off"></label>
-      <div class="covered-only p-dates-wrap">
+      <div class="p-dates-wrap">
         <p style="margin:14px 0 0"><button type="button" class="link-btn p-dates-toggle">Different travel dates from the above?</button></p>
         <div class="row2 p-dates hidden">
           <div><label>Arrival <input type="date" class="p-arr" min="2027-09-10" max="2027-10-10"></label></div>
           <div><label>Departure <input type="date" class="p-dep" min="2027-09-10" max="2027-10-15"></label></div>
         </div>
+        <p class="extra-note covered-only hidden p-extra" role="status"></p>
       </div>
     </div>
   </fieldset>
@@ -381,6 +384,26 @@
   var form = $('#rsvp-form'), peopleEl = $('#people'), tpl = $('#person-tpl');
   var errorsEl = $('#errors'), submitBtn = $('#submit'), thanksEl = $('#thanks');
   var uid = 0;
+
+  // covered stay = nights of 24 and 25 Sep 2027 (check-out 26th); anything outside is at the guest's own cost
+  function extraNights(arr, dep) {
+    if (!arr || !dep) return 0;
+    var d = function (x) { return Date.parse(x + 'T00:00:00Z') / 86400000; };
+    var before = Math.max(0, d('2027-09-24') - d(arr));
+    var after = Math.max(0, d(dep) - d('2027-09-26'));
+    return before + after;
+  }
+  function bindExtra(arrEl, depEl, noteEl) {
+    function upd() {
+      var n = COVERED ? extraNights(arrEl.value, depEl.value) : 0;
+      noteEl.classList.toggle('hidden', !n);
+      if (n) noteEl.textContent = "That's " + n + ' extra night' + (n === 1 ? '' : 's') +
+        ' outside the covered 24 to 26 September. Extra nights are at your own cost and subject to availability, and we\'ll confirm with you.';
+    }
+    arrEl.addEventListener('change', upd); depEl.addEventListener('change', upd);
+    arrEl.addEventListener('input', upd); depEl.addEventListener('input', upd);
+    upd();
+  }
 
   function renumber() {
     var cards = peopleEl.querySelectorAll('.person');
@@ -426,6 +449,7 @@
     nameInput.addEventListener('input', function () { nameInput.dataset.touched = '1'; });
     if (prefill) nameInput.value = prefill;
 
+    bindExtra($('.p-arr', node), $('.p-dep', node), $('.p-extra', node));
     $('.p-dates-toggle', node).addEventListener('click', function () {
       $('.p-dates', node).classList.toggle('hidden');
     });
@@ -436,6 +460,8 @@
   }
 
   // first guest card; mirror the contact name into it until the user edits it
+  if (COVERED) { $('#arrival').value = '2027-09-24'; $('#departure').value = '2027-09-26'; }
+  bindExtra($('#arrival'), $('#departure'), $('#extra-note'));
   var first = addPerson();
   $('#contactName').addEventListener('input', function (e) {
     var n = $('.p-name', first);
@@ -467,10 +493,10 @@
       email: v('email'),
       phone: v('phone'),
       message: v('message'),
-      arrival: COVERED ? v('arrival') : '',
-      departure: COVERED ? v('departure') : '',
-      flight: COVERED ? v('flight') : '',
-      rooms: COVERED ? v('rooms') : '',
+      arrival: v('arrival'),
+      departure: v('departure'),
+      flight: v('flight'),
+      rooms: v('rooms'),
       people: []
     };
 
@@ -491,7 +517,7 @@
         card.querySelectorAll('.p-diet input:checked').forEach(function (cb) { p.diet.push(cb.value); });
         p.dietOther = $('.p-diet-other', card).value.trim();
         if (!p.diet.length && !p.dietOther) errs.push((name || label) + ': please tick a dietary option, or "None" if anything goes.');
-        if (COVERED && !$('.p-dates', card).classList.contains('hidden')) {
+        if (!$('.p-dates', card).classList.contains('hidden')) {
           p.arrival = $('.p-arr', card).value; p.departure = $('.p-dep', card).value;
           if (!p.arrival || !p.departure) errs.push((name || label) + ': please add both travel dates, or hide the extra dates.');
           else if (p.departure < p.arrival) errs.push((name || label) + ': departure is before arrival.');
@@ -502,6 +528,10 @@
 
     if (COVERED && anyYes) {
       if (!data.arrival || !data.departure) errs.push('Please add your arrival and departure dates so we can book your room.');
+      else if (data.departure < data.arrival) errs.push('Your departure date is before your arrival date.');
+    }
+    if (!COVERED && (data.arrival || data.departure)) {
+      if (!data.arrival || !data.departure) errs.push('Please add both travel dates, or leave both empty.');
       else if (data.departure < data.arrival) errs.push('Your departure date is before your arrival date.');
     }
     return { data: data, errors: errs };
