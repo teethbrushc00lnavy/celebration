@@ -144,7 +144,7 @@
   <hr class="rule">
   <p class="venue">Anantara Lawana</p>
   <p class="place">Koh Samui, Thailand</p>
-  <p class="aside">Yes, we're already married. This is just the party, and you're invited.</p>
+  <p class="aside">Yes, we're already married. No, you can't object. Come celebrate anyway.</p>
   <p class="dress">Dress code: white <span class="sans" style="font-style:normal">·</span> the rainbow is already taken, so don't even try</p>
   <a class="cta" href="#rsvp">Tell us you're coming</a>
   <p class="deadline">Reply by <strong>28 January 2027</strong>, or we'll assume you're ghosting us.</p>
@@ -176,8 +176,7 @@
            <p class="note"><strong>16:00</strong> &nbsp;Ceremony on the beachfront<br>
               <strong>18:30</strong> &nbsp;Dinner on the beachfront, with live saxophone<br>
               <strong>22:00</strong> &nbsp;Afterparty in the ballroom (late, you've been warned)</p>
-           <p class="note">Dinner is a Thai set menu. Tell us about allergies and dietary needs in the RSVP, because the resort needs them
-              a month ahead. Wear white, eat well, dance badly.</p></div>
+           <p class="note">Dinner is a Thai set menu. Wear white, eat well, dance badly.</p></div>
     </div>
     <div class="day">
       <div class="when">Sunday<small>26 September</small></div>
@@ -198,7 +197,9 @@
     <h3>By air</h3>
     <p>Fly into <strong>Samui Airport (USM)</strong>, about 5 to 10 minutes from the resort. Most routes from Europe
        connect through Bangkok or Singapore, so plan for at least one stop. Yes, it's a trek. Yes, it's worth it.</p>
-    <p>The resort can arrange airport transfers for a fee. <span class="tbc">We'll share group transfer details closer to the date.</span></p>
+    <p>The resort can arrange airport transfers for a fee. Or do it the easy way: the resort is only a few minutes' drive from the
+       airport, so a taxi from the rank outside arrivals, or a Grab or Bolt, costs a few hundred baht. Uber and Gojek won't help you here,
+       so don't bother.</p>
     <h3>The boring but important bit</h3>
     <p>As of 15 September 2026, passports from Germany, Austria, the UK and Singapore can enter Thailand without a visa
        for tourism for up to 30 days. Your passport should be valid for at least six months. Thailand may also ask for
@@ -265,7 +266,7 @@
          a beachfront infinity pool. Your hair will frizz. We've accepted this.</p></details>
     <details><summary>Can I bring a plus-one? Or the kids?</summary>
       <p>Add everyone who'd like to come as a separate guest in the RSVP and we'll confirm. Surprise guests are for birthdays.
-         <span class="tbc">Confirm who's invited, including kids.</span> The resort has a kids' club.</p></details>
+         <span class="tbc">Confirm who's invited, including kids.</span></p></details>
     <details><summary>Gifts? (Yes, we're asking.)</summary>
       <p>Your being there is the real gift. We already have the toaster; what we don't have is a honeymoon.
          If you'd like to give something, a contribution to our honeymoon fund would make us very happy.
@@ -343,7 +344,7 @@
         <option value="Adult">Adult</option>
         <option value="Child">Child (under 12)</option>
       </select></label>
-      <div class="lab">Dietary needs <span class="hint">(tell us now, not at the dinner)</span></div>
+      <div class="lab">Dietary needs <span class="hint">(required. Tick "None" if you eat anything. Tell us now, not at the dinner)</span></div>
       <div class="checks p-diet"></div>
       <label>Other dietary needs or allergies <input type="text" class="p-diet-other" autocomplete="off"></label>
       <div class="covered-only p-dates-wrap">
@@ -367,7 +368,7 @@
   var CONFIG = {
     ENDPOINT: 'https://script.google.com/macros/s/AKfycbwthyP2xF6XJnGgHFZdbXpTsz8L4PZnsihcgpTSLBxUJs_Rs-jLBl-XK-83_lpvMHrV/exec',
     MAX_PEOPLE: 10,
-    DIET: ['Vegetarian', 'Vegan', 'Halal', 'No pork', 'No beef', 'Gluten-free', 'Dairy-free', 'Nut allergy', 'Shellfish allergy']
+    DIET: ['None', 'Vegetarian', 'Vegan', 'Halal', 'No pork', 'No beef', 'Gluten-free', 'Dairy-free', 'Nut allergy', 'Shellfish allergy']
   };
   /* ---------------------------------------------------------------------- */
 
@@ -404,6 +405,16 @@
       l.appendChild(cb); l.appendChild(document.createTextNode(' ' + d));
       diet.appendChild(l);
     });
+    (function () {
+      var boxes = diet.querySelectorAll('input');
+      boxes.forEach(function (cb, i) {
+        cb.addEventListener('change', function () {
+          if (!cb.checked) return;
+          if (i === 0) { boxes.forEach(function (o, j) { if (j > 0) o.checked = false; }); }
+          else { boxes[0].checked = false; }
+        });
+      });
+    })();
 
     function sync() { $('.if-yes', node).classList.toggle('hidden', !yes.checked); }
     yes.addEventListener('change', sync);
@@ -479,6 +490,7 @@
         p.age = $('.p-age', card).value;
         card.querySelectorAll('.p-diet input:checked').forEach(function (cb) { p.diet.push(cb.value); });
         p.dietOther = $('.p-diet-other', card).value.trim();
+        if (!p.diet.length && !p.dietOther) errs.push((name || label) + ': please tick a dietary option, or "None" if anything goes.');
         if (COVERED && !$('.p-dates', card).classList.contains('hidden')) {
           p.arrival = $('.p-arr', card).value; p.departure = $('.p-dep', card).value;
           if (!p.arrival || !p.departure) errs.push((name || label) + ': please add both travel dates, or hide the extra dates.');
