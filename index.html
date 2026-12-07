@@ -36,7 +36,9 @@
   .venue{font-size:23px;text-align:center;margin:.2em 0 0}
   .place{font-family:'Fira Sans',system-ui,sans-serif;font-weight:300;font-size:12px;letter-spacing:.2em;
          text-transform:uppercase;color:var(--soft);text-align:center;margin:.3em 0 0}
-  .dress{font-style:italic;text-align:center;margin:1.2em 0 0}
+  .dress{text-align:center;margin:1.5em 0 0}
+  .dress-main{display:block;font-style:normal;text-transform:uppercase;letter-spacing:.17em;font-size:19px;color:#5f4a21}
+  .dress-sub{display:block;font-style:italic;font-size:17px;margin-top:.4em;color:#5f4a21}
   .cta{display:inline-block;margin:22px auto 6px;padding:13px 30px;background:var(--ink);color:var(--paper);
        border-radius:999px;text-decoration:none;font-family:'Fira Sans',system-ui,sans-serif;font-weight:400;
        font-size:15px;letter-spacing:.06em}
@@ -67,6 +69,14 @@
   summary::after{content:'+';float:right;font-weight:400;color:var(--soft)}
   details[open] summary::after{content:'–'}
   details p{margin:.5em 0 0}
+
+  .bank{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0 4px}
+  .bank-title{font-weight:700;margin:0 0 .4em}
+  .bank dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:0;font-family:'Fira Sans',system-ui,sans-serif;font-weight:300;font-size:15px}
+  .bank dt{color:var(--soft)}
+  .bank dd{margin:0;word-break:break-word;user-select:all}
+  @media (max-width:520px){.bank dl{grid-template-columns:1fr;gap:0}.bank dd{margin-bottom:8px}}
+  .bank .note{margin:.7em 0 0;font-size:14px}
 
   /* nearby stays (standard guests) */
   .stays{margin:14px 0 0}
@@ -147,7 +157,7 @@
   <p class="venue">Anantara Lawana</p>
   <p class="place">Koh Samui, Thailand</p>
   <p class="aside">Yes, we're already married. No, you can't object. Come celebrate anyway.</p>
-  <p class="dress">Dress code: White <span class="sans" style="font-style:normal">·</span> the rainbow is already taken, so don't even try</p>
+  <p class="dress"><span class="dress-main">Dress code: White</span><span class="dress-sub">The rainbow's already taken, so don't even try.</span></p>
   <a class="cta" href="#rsvp">Tell us you're coming</a>
   <p class="deadline">Reply by <strong>28 January 2027</strong>, or we'll assume you're ghosting us.</p>
 </header>
@@ -266,12 +276,23 @@
       <p>Around 29°C and humid, with showers likely, so bring something for the rain. The sea is warm, and the resort has
          a beachfront infinity pool. Your hair will frizz. We've accepted this.</p></details>
     <details><summary>Can I bring a plus-one? Or the kids?</summary>
-      <p>Add everyone who'd like to come as a separate guest in the RSVP and we'll confirm. Surprise guests are for birthdays.
-         <span class="tbc">Confirm who's invited, including kids.</span></p></details>
+      <p>Add everyone who'd like to come as a separate guest in the RSVP and we'll confirm. Surprise guests are for birthdays.</p></details>
     <details><summary>Gifts? (Yes, we're asking.)</summary>
       <p>Your being there is the real gift. We already have the toaster; what we don't have is a honeymoon.
          If you'd like to give something, a contribution to our honeymoon fund would make us very happy.
-         <span class="tbc">How to contribute: details to follow.</span></p></details>
+</p>
+      <div class="bank">
+        <p class="bank-title">Bank transfer (GBP)</p>
+        <dl>
+          <dt>Name</dt><dd>Vincent Jie Lun Chung</dd>
+          <dt>Account number</dt><dd>61931138</dd>
+          <dt>Sort code</dt><dd>23-08-01</dd>
+          <dt>IBAN</dt><dd>GB29TRWI23080161931138</dd>
+          <dt>SWIFT/BIC</dt><dd>TRWIGB2LXXX</dd>
+          <dt>Bank</dt><dd>Wise Payments Limited, 1st Floor, Worship Square, 65 Clifton Street, London, EC2A 4JE, United Kingdom</dd>
+        </dl>
+        <p class="note">Paying from the UK? Use the account number and sort code. From anywhere else, use the IBAN and SWIFT/BIC. Please put your name as the reference so we know who to thank.</p>
+      </div></details>
     <details><summary>I changed my mind. Again.</summary>
       <p>Just submit the form again with the same email address and your new answers will replace the old ones. No judgement. Okay, a little.</p></details>
     <details><summary>Questions?</summary>
