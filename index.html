@@ -15,7 +15,7 @@
     --accent:#7f6bb8; --err:#b3261e; --ok:#2f7d4f;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{margin:0;background:var(--paper);color:var(--ink);
        font-family:'Cardo',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.55}
   .wrap{max-width:660px;margin:0 auto;padding:0 20px}
@@ -31,7 +31,7 @@
 
   /* hero */
   .hero{padding:28px 0 8px;text-align:center}
-  .hero img.art{display:block;width:100%;max-width:640px;height:auto;margin:0 auto 2px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+  .hero img.art{display:block;width:min(100vw,940px);max-width:none;height:auto;margin:0 0 2px;position:relative;left:50%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-composite:intersect}
   .rule{width:44px;height:1px;background:#bdb5a3;margin:16px auto;border:0}
   .venue{font-size:23px;text-align:center;margin:.2em 0 0}
   .place{font-family:'Fira Sans',system-ui,sans-serif;font-weight:300;font-size:12px;letter-spacing:.2em;
